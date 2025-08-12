@@ -1,0 +1,158 @@
+/* Base setup */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #a1c4fd, #c2e9fb);
+    background-size: 400% 400%;
+    animation: gradientBG 10s ease infinite;
+    overflow: hidden;
+  }
+  
+  /* Background animation */
+  @keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  
+  /* Glassmorphic Circle Box */
+  .game-container {
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.15);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    text-align: center;
+    color: #222;
+    position: relative;
+    z-index: 10;
+    overflow: hidden;
+  }
+  
+  /* Background blobs */
+  .blob {
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, #ffffff22, #ffffff00);
+    border-radius: 50%;
+    animation: float 8s ease-in-out infinite;
+    z-index: 1;
+  }
+  
+  .blob1 {
+    top: -60px;
+    left: -60px;
+    animation-delay: 0s;
+  }
+  
+  .blob2 {
+    bottom: -60px;
+    right: -60px;
+    animation-delay: 4s;
+  }
+  
+  @keyframes float {
+    0%, 100% { transform: translateY(0px) scale(1); }
+    50% { transform: translateY(-25px) scale(1.05); }
+  }
+  
+  /* Title */
+  h1 {
+    font-size: 28px;
+    margin: 0;
+  }
+  
+  /* Range text */
+  p {
+    margin: 5px 0;
+    font-size: 14px;
+  }
+  
+  /* Input */
+  #guessInput {
+    padding: 10px;
+    width: 70%;
+    font-size: 14px;
+    border: none;
+    border-radius: 8px;
+    outline: none;
+    margin: 10px 0;
+  }
+  
+  #guessInput:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+  }
+  
+  /* Buttons */
+  .buttons {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  
+  button {
+    padding: 8px 12px;
+    font-size: 12px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s ease;
+  }
+  
+  #btn {
+    background: #4caf50;
+    color: white;
+  }
+  
+  #btn:hover {
+    background: #388e3c;
+    transform: scale(1.05);
+  }
+  
+  #resetBtn {
+    background: #f44336;
+    color: white;
+  }
+  
+  #resetBtn:hover {
+    background: #d32f2f;
+    transform: scale(1.05);
+  }
+  
+  /* Message */
+  #msg {
+    font-weight: bold;
+    font-size: 14px;
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+  }
+  
+  #msg.show {
+    opacity: 1;
+  }
+  
+  /* Attempts & Timer */
+  .attempts, .timer {
+    font-size: 12px;
+    opacity: 0.9;
+    margin: 2px 0;
+  }
+  
+  .timer {
+    color: #e60000;
+    font-weight: bold;
+  }
+  
